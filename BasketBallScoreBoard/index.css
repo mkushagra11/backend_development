@@ -1,69 +1,165 @@
-body {
+:root{
+    --bg-overlay: rgba(0,0,0,0.72);
+    --card-bg: linear-gradient(180deg, rgba(6,10,22,0.98), rgba(8,12,28,0.96));
+    --card-border: rgba(255,255,255,0.08);
+    --accent: #ffb84d; /* brighter warm gold */
+    --accent-2: #2fe0b0; /* vivid teal */
+    --muted: #ffffff; /* bright score color for contrast */
+    --text: #f7fbff;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    min-height:100vh;
     background-image: url("bskt.jpg");
     background-size: cover;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    font-weight: bold;
-    text-align: center;
+    background-position:center;
+    background-repeat:no-repeat;
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+    position:relative;
+    font-weight:600;
+    -webkit-font-smoothing:antialiased;
 }
 
-h3 {
-    margin-top: 150px;
-    margin-bottom: 10px;
-    color: red;
+/* dark overlay to make the card pop */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:var(--bg-overlay);
+    z-index:0;
 }
 
-h4 {
-    font-family: "BlinkMacSystemFont";
-    font-size: 50px;
-    margin-top: 0;
-    margin-bottom: 20px;
-    color: black;
-    
+/* Main scoreboard wrapper */
+.container{
+    position:relative;
+    z-index:1;
+    width:min(760px,92%); /* smaller, centered card */
+    background:var(--card-bg);
+    border-radius:12px;
+    padding:clamp(12px,2.2vw,18px); /* reduced height */
+    display:flex;
+    gap:clamp(12px,2vw,20px);
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 20px 60px rgba(0,0,0,0.78);
+    border:1px solid rgba(255,255,255,0.04);
+    overflow:hidden;
+    backdrop-filter: blur(6px) saturate(120%);
 }
 
-button {
-    border: 20px;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    color: green;
-    font:BlinkMacSystemFont;
-    font-weight: bold;
-    width: 50px;
-    margin-bottom: 5px;
-    border-radius: 5px;
-    background-color: lightcoral;
+/* soft diagonal sheen */
+.container::after{
+    content:"";
+    position:absolute;
+    left:-30%;
+    top:-10%;
+    width:60%;
+    height:180%;
+    transform:rotate(-22deg);
+    background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0));
+    pointer-events:none;
 }
 
-.newGame {
-    position: absolute;
-    top: 25px;
-    right: 30px;
+.team{
+    flex:1 1 0;
+    text-align:center;
+    padding:6px 6px;
 }
 
-.newGame button {
-    width: 120px;
-    padding: 10px 15px;
-    border: 2px solid white;
-    border-radius: 8px;
-    background-color: transparent;
-    color: white;
-    font-family: inherit;
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s ease;
+.team h3{
+    margin:0 0 8px 0;
+    font-size:clamp(14px,2.6vw,20px); /* larger and responsive */
+    color:#081226;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:999px;
+    background:var(--accent);
+    box-shadow:0 6px 16px rgba(0,0,0,0.45), inset 0 -4px 8px rgba(255,255,255,0.03);
 }
 
-.newGame button:hover {
-    background-color: white;
-    color: #1B244A;
-    transform: scale(1.05);
+.score{
+    font-size:clamp(56px,10vw,96px); /* bigger, prominent */
+    margin:2px 0 10px 0;
+    color:var(--muted);
+    font-weight:900;
+    line-height:0.9;
+    text-shadow:0 6px 28px rgba(0,0,0,0.75), 0 0 18px rgba(255,184,77,0.08);
 }
 
-
-
-.container {
-    display: flex;
-    justify-content: space-around;
-    background-color:1B244A;
+.controls{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    align-items:center;
 }
+
+.score-btn{
+    appearance:none;
+    border:none;
+    background:linear-gradient(180deg,var(--accent-2) 0%, #28cfa0 100%);
+    color:#0b1222;
+    font-weight:900;
+    padding:8px 10px; /* smaller buttons */
+    border-radius:8px;
+    cursor:pointer;
+    min-width:44px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.46);
+    transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    border:1px solid rgba(255,255,255,0.08);
+    font-size:14px;
+}
+
+.score-btn.secondary{
+    background:linear-gradient(180deg,var(--accent-2) 0%, #28cfa0 100%);
+    color:#042026;
+}
+
+.score-btn:active{transform:translateY(1px) scale(.995)}
+.score-btn:hover{box-shadow:0 10px 24px rgba(0,0,0,0.36); filter:brightness(1.03)}
+
+.newGame{
+    position:absolute;
+    top:18px;
+    right:18px;
+    z-index:2;
+}
+
+.newGame button{
+    width:130px;
+    padding:10px 14px;
+    border:2px solid rgba(255,255,255,0.9);
+    border-radius:10px;
+    background:transparent;
+    color:var(--text);
+    font-weight:800;
+    cursor:pointer;
+    transition:all .16s ease;
+}
+
+.newGame button:hover{
+    background:rgba(255,255,255,0.95);
+    color:#1B244A;
+    transform:translateY(-2px);
+}
+
+/* small-screen: stack teams vertically */
+@media (max-width:720px){
+    .container{flex-direction:column;padding:20px}
+    .team{width:100%}
+    .score{font-size:clamp(36px,14vw,60px)}
+    .newGame{top:14px;right:14px}
+}
+
+/* accessibility helpers */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
